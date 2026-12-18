@@ -4,14 +4,14 @@ import { languages } from '../data/languages';
 
 export const Languages = () => {
   return (
-    <section id="languages" className="py-24 relative overflow-hidden">
+    <section id="languages" className="py-14 sm:py-20 lg:py-24 relative overflow-hidden">
       {/* Background radial highlight */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 w-80 h-80 bg-blue-500/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-16">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono text-blue-400 mb-3">
             <LanguagesIcon className="w-3.5 h-3.5" />
             <span>Communication &amp; Linguistics</span>

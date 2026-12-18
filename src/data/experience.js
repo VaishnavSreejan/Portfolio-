@@ -1,9 +1,35 @@
 export const experiences = [
   {
+    id: "codealpha-datascience",
+    role: "Data Science Virtual Intern",
+    organization: "CodeAlpha",
+    duration: "October 1 – October 30, 2026 (1 Month)",
+    location: "Remote, India",
+    type: "Virtual Internship",
+    description: "Successfully completed a one-month Data Science Virtual Internship at CodeAlpha, earning both an Internship Completion Certificate and a Letter of Recommendation. Strengthened analytical skills, applied machine learning workflows, and professional engineering practices.",
+    highlights: [
+      "Developed applied machine learning pipelines including Sales Prediction, Iris Flower Classification, and Unemployment Analysis.",
+      "Performed end-to-end data preprocessing, exploratory data analysis (EDA), and predictive model evaluation using Scikit-learn.",
+      "Built interactive data science web applications with Streamlit to present model predictions clearly.",
+      "Awarded both the Official Completion Certificate (ID: CA/DF1/308102) and a Letter of Recommendation."
+    ],
+    skills: [
+      "Python",
+      "Data Science",
+      "Machine Learning",
+      "Scikit-learn",
+      "Pandas",
+      "EDA",
+      "Streamlit"
+    ],
+    certificateAvailable: true,
+    certificateId: "codealpha-datascience-cert"
+  },
+  {
     id: "dinesh-it-systems",
     role: "Intern – Database Migration Project",
     organization: "Dinesh IT Systems",
-    duration: "June 2026 – 1 Month",
+    duration: "June 2 – June 16, 2026 (2 Weeks)",
     location: "Kannur, Kerala, India",
     type: "Industry Internship",
     description: "Worked on a Database Migration project using Python, Flask, and PostgreSQL. Gained hands-on experience in backend development, database management, API development, and software development practices while collaborating on real-world project tasks.",
@@ -23,7 +49,7 @@ export const experiences = [
       "REST APIs"
     ],
     certificateAvailable: true,
-    certificateId: "dinesh-cert"
+    certificateId: "dinesh-internship-cert"
   },
   {
     id: "neovent-innovations",
@@ -50,7 +76,6 @@ export const experiences = [
       "Scikit-learn"
     ],
     certificateAvailable: true,
-    certificateId: "neovent-cert"
+    certificateId: "neovent-internship-cert"
   }
 ];
-

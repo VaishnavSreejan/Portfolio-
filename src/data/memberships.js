@@ -33,6 +33,6 @@ export const memberships = [
     ],
     statusBadge: "Active Member",
     linkedInUrl: "https://www.linkedin.com/company/vblaze-edu/",
-    image: null
+    image: "/certificates/vblase-membership-cert.jpg"
   }
 ];

@@ -1,18 +1,27 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Terminal as TerminalIcon, CornerDownLeft, Play, RefreshCw } from 'lucide-react';
+import { CornerDownLeft } from 'lucide-react';
 import { personalInfo } from '../data/personalInfo';
+import { skillCategories } from '../data/skills';
+import { projects } from '../data/projects';
+import { experiences } from '../data/experience';
+import { certifications } from '../data/certifications';
 
 export const HeroTerminal = () => {
   const [history, setHistory] = useState([
-    { type: 'output', text: 'Vaishnav Sreejan Developer Shell v2.4 (x86_64)' },
-    { type: 'output', text: 'Type "help" or click one of the quick commands below.' },
+    { type: 'output', text: 'Vaishnav Sreejan Developer Shell v2.5 (x86_64)' },
+    { type: 'output', text: 'Type "help" or tap any quick command below.' },
   ]);
   const [inputVal, setInputVal] = useState('');
   const [isRunningEtl, setIsRunningEtl] = useState(false);
-  const bottomRef = useRef(null);
+  const logContainerRef = useRef(null);
 
   const scrollToBottom = () => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (logContainerRef.current) {
+      logContainerRef.current.scrollTo({
+        top: logContainerRef.current.scrollHeight,
+        behavior: 'smooth',
+      });
+    }
   };
 
   useEffect(() => {
@@ -31,22 +40,37 @@ export const HeroTerminal = () => {
     if (cleanCmd === 'help') {
       newHistory.push({
         type: 'output',
-        text: 'Available commands:\n  whoami      - Developer profile & academic background\n  skills      - Technical capabilities & stack\n  projects    - View 3 featured software projects\n  run etl     - Simulate SQL Migrator pipeline execution\n  contact     - View direct email & social links\n  clear       - Clear terminal window'
+        text: 'Available commands:\n  whoami      - Developer profile, internships & credentials\n  skills      - Live technical stack across all 7 domains\n  projects    - Core projects & Data Science ML builds\n  certs       - Latest licenses, awards & certifications\n  run etl     - Simulate SQL Migrator pipeline execution\n  contact     - Direct email & social links\n  clear       - Clear terminal window'
       });
     } else if (cleanCmd === 'whoami') {
       newHistory.push({
         type: 'output',
-        text: `Name:        ${personalInfo.name}\nRole:        ${personalInfo.title}\nCollege:     ${personalInfo.education.institution}\nDegree:      ${personalInfo.education.degree}\nStatus:      ${personalInfo.education.status}`
+        text: `Name:        ${personalInfo.name}\nRole:        ${personalInfo.title}\nCollege:     ${personalInfo.education.institution}\nStatus:      ${personalInfo.education.status}\nInternships: ${experiences.length} Completed (${experiences.map((e) => e.organization).join(', ')})\nCredentials: ${certifications.length} Verified (IIT Bombay 2★, NASA Space Apps, YIP 9.0, MS Learn)`
       });
     } else if (cleanCmd === 'skills') {
+      const skillsSummary = skillCategories
+        .map((cat) => `${cat.title.padEnd(18, ' ')} ${cat.skills.map((s) => s.name).join(', ')}`)
+        .join('\n');
       newHistory.push({
         type: 'output',
-        text: 'Languages:   Python, SQL, HTML, CSS, JavaScript\nBackend:     Flask, FastAPI, REST APIs, SQLAlchemy, JWT\nBig Data:    Apache PySpark, Apache HBase\nDatabases:   PostgreSQL, MySQL, SQLite\nAnalytics:   Pandas, NumPy, Scikit-learn, Power BI'
+        text: `${skillsSummary}\nHighlights:        Transact-SQL (T-SQL), Code Auditing, Generative AI`
       });
     } else if (cleanCmd === 'projects') {
+      const coreList = projects
+        .map((p, idx) => `${idx + 1}. ${p.shortTitle.padEnd(15, ' ')} - ${p.type} (${p.technologies.slice(0, 4).join(', ')})`)
+        .join('\n');
       newHistory.push({
         type: 'output',
-        text: '1. SQL Migrator   - Backend ETL System (MySQL -> PostgreSQL, CSV/Excel, Flask)\n2. KINO           - Big Data Movie Recommendation (PySpark, HBase, FastAPI)\n3. Pipeline Ripes - RISC-V 5-stage CPU Pipeline Hazard Analysis'
+        text: `${coreList}\n4. CodeAlpha ML    - Sales Prediction, Iris Classification, Unemployment Analysis (Scikit-learn, Streamlit)\n5. Hackathons      - 2026 NASA Space Apps Challenge & YIP 9.0 Innovation`
+      });
+    } else if (cleanCmd === 'certs' || cleanCmd === 'certifications') {
+      const topCerts = certifications
+        .slice(0, 6)
+        .map((c, idx) => `${idx + 1}. ${c.title}`)
+        .join('\n');
+      newHistory.push({
+        type: 'output',
+        text: `Total Verified Credentials: ${certifications.length}\n${topCerts}\n...plus ${certifications.length - 6} more in the Certifications section below.`
       });
     } else if (cleanCmd === 'contact') {
       newHistory.push({
@@ -59,7 +83,7 @@ export const HeroTerminal = () => {
       setHistory(newHistory);
 
       setTimeout(() => {
-        setHistory(prev => [
+        setHistory((prev) => [
           ...prev,
           { type: 'output', text: '[EXTRACT] Connecting to MySQL source database... OK (Found 12 schemas)' },
           { type: 'output', text: '[TRANSFORM] Normalizing data types & verifying relational constraints...' },
@@ -108,7 +132,7 @@ export const HeroTerminal = () => {
       {/* Quick Action Command Chips */}
       <div className="flex flex-wrap items-center gap-1.5 p-2 sm:p-2.5 bg-slate-950/70 border-b border-slate-800/80 text-[11px]">
         <span className="text-slate-500 text-[10px] mr-1 hidden sm:inline">Try:</span>
-        {['whoami', 'skills', 'projects', 'run etl', 'clear'].map((cmd) => (
+        {['whoami', 'skills', 'projects', 'certs', 'run etl', 'clear'].map((cmd) => (
           <button
             key={cmd}
             type="button"
@@ -122,7 +146,10 @@ export const HeroTerminal = () => {
       </div>
 
       {/* Terminal Output Log Area */}
-      <div className="p-3 sm:p-4 max-h-48 sm:max-h-56 min-h-[140px] sm:min-h-[160px] overflow-y-auto space-y-2 select-text">
+      <div
+        ref={logContainerRef}
+        className="p-3 sm:p-4 max-h-48 sm:max-h-56 min-h-[140px] sm:min-h-[160px] overflow-y-auto space-y-2 select-text"
+      >
         {history.map((item, idx) => (
           <div key={idx} className="leading-relaxed">
             {item.type === 'command' && (
@@ -148,7 +175,6 @@ export const HeroTerminal = () => {
             )}
           </div>
         ))}
-        <div ref={bottomRef} />
       </div>
 
       {/* Terminal Input Prompt */}
@@ -158,7 +184,7 @@ export const HeroTerminal = () => {
           type="text"
           value={inputVal}
           onChange={(e) => setInputVal(e.target.value)}
-          placeholder="type command (e.g. whoami)..."
+          placeholder="type command (e.g. projects, skills, certs)..."
           className="flex-1 bg-transparent border-none text-white placeholder-slate-600 focus:outline-none text-base sm:text-xs font-mono"
         />
         <button
@@ -173,4 +199,3 @@ export const HeroTerminal = () => {
     </div>
   );
 };
-

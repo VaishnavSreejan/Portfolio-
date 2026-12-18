@@ -2,7 +2,7 @@ import React from 'react';
 
 export const SectionDivider = ({ label, index }) => {
   return (
-    <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex items-center justify-center pointer-events-none select-none z-10" aria-hidden="true">
+    <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex items-center justify-center pointer-events-none select-none z-10" aria-hidden="true">
       {/* Left Hairline Gradient */}
       <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent via-blue-500/25 to-indigo-500/30" />
 

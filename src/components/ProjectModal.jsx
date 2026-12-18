@@ -1,8 +1,13 @@
-import React, { useEffect } from 'react';
-import { X, CheckCircle2, Layers, Cpu, Database, ExternalLink, Github, Building2, Sparkles } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, CheckCircle2, Layers, Cpu, ExternalLink, Github, Building2, Monitor } from 'lucide-react';
 import { SqlMigratorIllustration, KinoIllustration, RipesIllustration } from './ProjectIllustrations';
 
 export const ProjectModal = ({ project, onClose }) => {
+  const [selectedShotIdx, setSelectedShotIdx] = useState(0);
+
+  useEffect(() => {
+    setSelectedShotIdx(0);
+  }, [project]);
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -18,7 +23,10 @@ export const ProjectModal = ({ project, onClose }) => {
   if (!project) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8 bg-black/80 backdrop-blur-md animate-fadeIn">
+    <div 
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8 bg-black/80 backdrop-blur-md animate-fadeIn"
+      onClick={onClose}
+    >
       <div 
         className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#080C16] border border-slate-700/80 rounded-2xl shadow-2xl p-5 sm:p-8 text-slate-200"
         onClick={(e) => e.stopPropagation()}
@@ -58,6 +66,66 @@ export const ProjectModal = ({ project, onClose }) => {
           {project.id === 'kino-movie-system' && <KinoIllustration />}
           {project.id === 'pipeline-hazards-ripes' && <RipesIllustration />}
         </div>
+
+        {/* Simulation Screenshots & Analysis Gallery (when available) */}
+        {project.screenshots && project.screenshots.length > 0 && (
+          <div className="mb-6 p-4 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm sm:text-base font-bold font-display text-white flex items-center gap-2">
+                <Monitor className="w-4 h-4 text-cyan-400" />
+                <span>Simulation Screenshots &amp; Analysis</span>
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                {project.screenshots.map((shot, idx) => (
+                  <button
+                    key={shot.id}
+                    type="button"
+                    onClick={() => setSelectedShotIdx(idx)}
+                    className={`px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono transition-colors ${
+                      selectedShotIdx === idx
+                        ? 'bg-cyan-600 text-white font-semibold border border-cyan-400/50'
+                        : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
+                    }`}
+                  >
+                    {shot.tabLabel}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {project.screenshots[selectedShotIdx] && (
+              <div className="space-y-3">
+                <div className="rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950">
+                  <img
+                    src={project.screenshots[selectedShotIdx].image}
+                    alt={project.screenshots[selectedShotIdx].title}
+                    className="w-full h-auto object-contain max-h-[52vh] mx-auto"
+                  />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-white mb-1">
+                    {project.screenshots[selectedShotIdx].title}
+                  </h4>
+                  <p className="text-xs text-slate-300 leading-relaxed font-light mb-2">
+                    {project.screenshots[selectedShotIdx].description}
+                  </p>
+                  {project.screenshots[selectedShotIdx].metrics && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.screenshots[selectedShotIdx].metrics.map((m) => (
+                        <span
+                          key={m}
+                          className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950/60 text-cyan-300 border border-cyan-500/30"
+                        >
+                          {m}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Overview */}
         <div className="mb-6">

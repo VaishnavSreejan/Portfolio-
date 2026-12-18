@@ -4,7 +4,7 @@ import { experiences } from '../data/experience';
 
 export const Experience = ({ onSelectCertificate }) => {
   return (
-    <section id="experience" className="py-24 relative overflow-hidden">
+    <section id="experience" className="py-14 sm:py-20 lg:py-24 relative overflow-hidden">
       {/* Background glow */}
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-80 h-80 bg-violet-600/10 rounded-full blur-[130px] pointer-events-none" />
@@ -12,7 +12,7 @@ export const Experience = ({ onSelectCertificate }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-16">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono text-blue-400 mb-3">
             <Briefcase className="w-3.5 h-3.5" />
             <span>Practical Industry Exposure</span>
@@ -46,8 +46,8 @@ export const Experience = ({ onSelectCertificate }) => {
                   </div>
 
                   {/* Left Column (Desktop) */}
-                  <div className={`sm:w-1/2 pl-12 sm:pl-0 ${isEven ? 'sm:pr-12 sm:text-right' : 'sm:order-2 sm:pl-12'}`}>
-                    <div className="glass-card p-6 sm:p-7 rounded-2xl border border-slate-800 hover:border-slate-700/80 transition-all duration-300 text-left shadow-xl">
+                  <div className={`w-full sm:w-1/2 pl-10 sm:pl-0 ${isEven ? 'sm:pr-12 sm:text-right' : 'sm:order-2 sm:pl-12'}`}>
+                    <div className="glass-card p-4 sm:p-7 rounded-2xl border border-slate-800 hover:border-slate-700/80 transition-all duration-300 text-left shadow-xl">
                       
                       {/* Meta badges */}
                       <div className={`flex flex-wrap items-center gap-2 mb-3 ${isEven ? 'sm:justify-start' : 'justify-start'}`}>
@@ -61,16 +61,16 @@ export const Experience = ({ onSelectCertificate }) => {
                       </div>
 
                       {/* Position & Organization */}
-                      <h3 className="text-xl font-bold font-display text-white tracking-tight">
+                      <h3 className="text-lg sm:text-xl font-bold font-display text-white tracking-tight">
                         {exp.role}
                       </h3>
                       
-                      <div className="flex items-center gap-2 mt-1 mb-3 text-sm text-indigo-300 font-medium">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 mb-3 text-sm text-indigo-300 font-medium">
                         <Building2 className="w-4 h-4 text-indigo-400 shrink-0" />
                         <span>{exp.organization}</span>
-                        <span className="text-slate-500">&bull;</span>
+                        <span className="text-slate-500 hidden xs:inline">&bull;</span>
                         <span className="text-slate-400 text-xs flex items-center gap-1 font-mono">
-                          <MapPin className="w-3 h-3" /> {exp.location}
+                          <MapPin className="w-3 h-3 shrink-0" /> {exp.location}
                         </span>
                       </div>
 
@@ -106,7 +106,7 @@ export const Experience = ({ onSelectCertificate }) => {
 
                       {/* Certificate linkage button */}
                       {exp.certificateAvailable && (
-                        <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+                        <div className="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
                           <span className="text-[11px] text-slate-400 font-mono">Completion Certificate Available</span>
                           <a
                             href="#certifications"

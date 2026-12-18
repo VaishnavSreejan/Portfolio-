@@ -77,15 +77,15 @@ export const Navbar = ({ onOpenResume, onOpenCommandPalette }) => {
             </div>
           </a>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center space-x-1">
+          {/* Laptop & Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1">
             {navItems.map((item) => {
               const isActive = activeSection === item.href.substring(1);
               return (
                 <a
                   key={item.label}
                   href={item.href}
-                  className={`text-xs font-medium px-3 py-1.5 rounded-lg transition-all duration-200 ${
+                  className={`text-[11px] xl:text-xs font-medium px-2 xl:px-3 py-1.5 rounded-lg transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? 'text-white bg-blue-500/15 border border-blue-500/30'
                       : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
@@ -97,32 +97,32 @@ export const Navbar = ({ onOpenResume, onOpenCommandPalette }) => {
             })}
           </nav>
 
-          {/* Right Action: Quick Search & Download Resume */}
-          <div className="hidden sm:flex items-center gap-2.5">
+          {/* Right Action: Quick Search & Download Resume (Tablet/Laptop/Desktop) */}
+          <div className="hidden sm:flex items-center gap-2 xl:gap-2.5 shrink-0">
             <button
               onClick={onOpenCommandPalette}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 text-xs font-mono transition-colors"
+              className="flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 text-xs font-mono transition-colors"
               title="Search Portfolio (Ctrl + K)"
             >
               <Search className="w-3.5 h-3.5 text-blue-400" />
-              <span className="text-[11px]">Search</span>
-              <kbd className="px-1 py-0.2 rounded bg-slate-800 border border-slate-700 text-[9px] text-slate-400 ml-1">⌘K</kbd>
+              <span className="text-[11px] hidden xl:inline">Search</span>
+              <kbd className="px-1 py-0.2 rounded bg-slate-800 border border-slate-700 text-[9px] text-slate-400 hidden md:inline">⌘K</kbd>
             </button>
 
             <button
               onClick={onOpenResume}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md shadow-blue-600/20 hover:shadow-blue-600/40 transition-all duration-200 border border-blue-400/30 font-sans"
+              className="flex items-center gap-1.5 px-3 xl:px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md shadow-blue-600/20 hover:shadow-blue-600/40 transition-all duration-200 border border-blue-400/30 font-sans"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
             </button>
           </div>
 
-          {/* Mobile Actions & Hamburger */}
-          <div className="flex items-center gap-2 xl:hidden">
+          {/* Mobile & Tablet Actions + Hamburger */}
+          <div className="flex items-center gap-2 lg:hidden shrink-0">
             <button
               onClick={onOpenCommandPalette}
-              className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
+              className="sm:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
               aria-label="Search"
             >
               <Search className="w-4 h-4 text-blue-400" />
@@ -151,11 +151,11 @@ export const Navbar = ({ onOpenResume, onOpenCommandPalette }) => {
       {isOpen && (
         <>
           <div 
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 xl:hidden"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 lg:hidden"
             onClick={() => setIsOpen(false)}
             aria-hidden="true"
           />
-          <div className="relative z-40 xl:hidden bg-[#030611]/95 backdrop-blur-2xl border-b border-slate-800 px-4 pt-3 pb-6 space-y-1 transition-all shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto">
+          <div className="relative z-40 lg:hidden bg-[#030611]/95 backdrop-blur-2xl border-b border-slate-800 px-4 pt-3 pb-6 space-y-1 transition-all shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto">
             {navItems.map((item) => {
               const isActive = activeSection === item.href.substring(1);
               return (

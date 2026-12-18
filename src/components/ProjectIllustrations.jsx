@@ -38,20 +38,20 @@ export const SqlMigratorIllustration = () => {
   const current = steps.find(s => s.num === activeStep) || steps[0];
 
   return (
-    <div className="w-full bg-gradient-to-br from-[#0a1122] via-[#0d162c] to-[#141d36] rounded-2xl p-5 border border-blue-500/30 relative overflow-hidden group shadow-2xl">
+    <div className="w-full bg-gradient-to-br from-[#0a1122] via-[#0d162c] to-[#141d36] rounded-2xl p-4 sm:p-5 border border-blue-500/30 relative overflow-hidden group shadow-2xl">
       {/* Background glow effects */}
       <div className="absolute -top-12 -right-12 w-44 h-44 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
       
       {/* Top Header Bar */}
-      <div className="flex items-center justify-between z-10 border-b border-slate-800 pb-3 mb-4">
-        <div className="flex items-center space-x-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-          <span className="text-[11px] font-mono text-slate-300 ml-2 font-medium">sql_migrator_service.py</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 z-10 border-b border-slate-800 pb-3 mb-4">
+        <div className="flex items-center space-x-2 min-w-0">
+          <span className="w-2.5 h-2.5 rounded-full bg-red-400/80 shrink-0" />
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80 shrink-0" />
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80 shrink-0" />
+          <span className="text-[10px] sm:text-[11px] font-mono text-slate-300 ml-2 font-medium truncate">sql_migrator_service.py</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">
             Interactive Pipeline
           </span>
@@ -144,7 +144,7 @@ export const SqlMigratorIllustration = () => {
       </div>
 
       {/* Footer bar */}
-      <div className="flex items-center justify-between text-[10px] text-slate-400 pt-3 mt-3 border-t border-slate-800/80 font-mono">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[9px] sm:text-[10px] text-slate-400 pt-3 mt-3 border-t border-slate-800/80 font-mono">
         <span className="flex items-center gap-1 text-slate-300">
           <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" /> CSV / Excel I/O
         </span>
@@ -179,25 +179,25 @@ export const KinoIllustration = () => {
   const current = moodData[selectedMood] || moodData.Adventurous;
 
   return (
-    <div className="w-full bg-gradient-to-br from-[#120d28] via-[#141031] to-[#1c133f] rounded-2xl p-5 border border-violet-500/30 relative overflow-hidden group shadow-2xl">
+    <div className="w-full bg-gradient-to-br from-[#120d28] via-[#141031] to-[#1c133f] rounded-2xl p-4 sm:p-5 border border-violet-500/30 relative overflow-hidden group shadow-2xl">
       {/* Background glow effects */}
       <div className="absolute -top-12 -right-12 w-44 h-44 bg-violet-500/20 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
 
       {/* Top Header Bar */}
-      <div className="flex items-center justify-between z-10 border-b border-purple-950 pb-3 mb-4">
-        <div className="flex items-center space-x-2">
-          <Film className="w-4 h-4 text-violet-400" />
-          <span className="text-[11px] font-mono text-purple-200 font-medium">KINO Distributed Recommendation Engine</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 z-10 border-b border-purple-950 pb-3 mb-4">
+        <div className="flex items-center space-x-2 min-w-0">
+          <Film className="w-4 h-4 text-violet-400 shrink-0" />
+          <span className="text-[10px] sm:text-[11px] font-mono text-purple-200 font-medium truncate">KINO Distributed Recommendation Engine</span>
         </div>
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-violet-500/15 text-violet-300 border border-violet-500/30">
+        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-violet-500/15 text-violet-300 border border-violet-500/30 shrink-0">
           PySpark + HBase
         </span>
       </div>
 
       {/* Interactive Mood Selector */}
       <div className="mb-4">
-        <div className="text-[10px] font-mono text-slate-400 mb-1.5 flex items-center justify-between">
+        <div className="text-[10px] font-mono text-slate-400 mb-1.5 flex flex-wrap items-center justify-between gap-1">
           <span>Click a Mood Sentiment:</span>
           <span className="text-violet-400 font-medium">{current.tagline}</span>
         </div>
@@ -220,8 +220,8 @@ export const KinoIllustration = () => {
       </div>
 
       {/* Recommended Output Carousel / List */}
-      <div className="p-3.5 rounded-xl bg-slate-950/80 border border-purple-900/40 mb-3 space-y-2">
-        <div className="flex items-center justify-between text-[11px] font-mono">
+      <div className="p-3 sm:p-3.5 rounded-xl bg-slate-950/80 border border-purple-900/40 mb-3 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] font-mono">
           <span className="text-purple-300 font-semibold">TMDb &amp; RDD Cluster Results:</span>
           <span className="text-[10px] text-emerald-400 font-mono">{current.cluster}</span>
         </div>
@@ -257,21 +257,21 @@ export const RipesIllustration = () => {
   ];
 
   return (
-    <div className="w-full bg-gradient-to-br from-[#090f1b] via-[#0c1426] to-[#121e33] rounded-2xl p-5 border border-slate-700/60 relative overflow-hidden group shadow-2xl">
+    <div className="w-full bg-gradient-to-br from-[#090f1b] via-[#0c1426] to-[#121e33] rounded-2xl p-4 sm:p-5 border border-slate-700/60 relative overflow-hidden group shadow-2xl">
       {/* Top Header Bar */}
-      <div className="flex items-center justify-between z-10 border-b border-slate-800 pb-3 mb-4">
-        <div className="flex items-center space-x-2">
-          <Cpu className="w-4 h-4 text-cyan-400" />
-          <span className="text-[11px] font-mono text-slate-200">RISC-V 5-Stage Clock Cycle Simulator</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 z-10 border-b border-slate-800 pb-3 mb-4">
+        <div className="flex items-center space-x-2 min-w-0">
+          <Cpu className="w-4 h-4 text-cyan-400 shrink-0" />
+          <span className="text-[10px] sm:text-[11px] font-mono text-slate-200 truncate">RISC-V 5-Stage Clock Cycle Simulator</span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">
             Clock Cycle: 0{cycle}
           </span>
           <button
             type="button"
             onClick={() => setCycle(cycle >= 5 ? 1 : cycle + 1)}
-            className="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-mono transition-colors"
+            className="px-2.5 py-1 sm:py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-mono transition-colors"
           >
             Step Cycle &rarr;
           </button>
@@ -279,22 +279,22 @@ export const RipesIllustration = () => {
       </div>
 
       {/* 5-stage pipeline diagram with active cycle animation */}
-      <div className="grid grid-cols-5 gap-2 my-3">
+      <div className="grid grid-cols-5 gap-1 sm:gap-2 my-3">
         {stages.map((stage, idx) => {
           const isActive = idx + 1 === cycle;
           return (
             <div
               key={stage.code}
-              className={`p-3 rounded-xl border text-center transition-all ${
+              className={`p-1.5 sm:p-3 rounded-xl border text-center transition-all ${
                 isActive
-                  ? 'border-cyan-400 bg-cyan-950/60 shadow-lg shadow-cyan-500/20 scale-105'
+                  ? 'border-cyan-400 bg-cyan-950/60 shadow-lg shadow-cyan-500/20 sm:scale-105'
                   : stage.color
               }`}
             >
-              <div className="text-xs font-bold font-mono">{stage.code}</div>
-              <div className="text-[8px] text-slate-400 truncate">{stage.title}</div>
-              <div className={`mt-1 text-[8px] font-mono ${isActive ? 'text-cyan-300 font-bold' : 'text-slate-500'}`}>
-                {isActive ? '● ACTIVE' : `Stage 0${idx + 1}`}
+              <div className="text-[11px] sm:text-xs font-bold font-mono">{stage.code}</div>
+              <div className="text-[7px] sm:text-[8px] text-slate-400 truncate">{stage.title}</div>
+              <div className={`mt-1 text-[7px] sm:text-[8px] font-mono ${isActive ? 'text-cyan-300 font-bold' : 'text-slate-500'}`}>
+                {isActive ? '● ACTIVE' : `S0${idx + 1}`}
               </div>
             </div>
           );
@@ -302,9 +302,9 @@ export const RipesIllustration = () => {
       </div>
 
       {/* Hazard analysis note */}
-      <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 font-mono text-[10px] text-slate-300 flex items-center justify-between">
+      <div className="p-2.5 sm:p-3 rounded-xl bg-slate-950/80 border border-slate-800 font-mono text-[9px] sm:text-[10px] text-slate-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
         <span className="flex items-center gap-1.5 text-amber-400">
-          <Clock className="w-3.5 h-3.5" />
+          <Clock className="w-3.5 h-3.5 shrink-0" />
           <span>Hazards Observed: RAW Data Dependencies &bull; Branch Penalties</span>
         </span>
         <span className="text-slate-400">Mitigation: Stalling &amp; Forwarding</span>

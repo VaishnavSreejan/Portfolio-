@@ -76,7 +76,7 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-navy-950/60">
+    <section id="contact" className="py-14 sm:py-20 lg:py-24 relative overflow-hidden bg-navy-950/60">
       {/* Background radial accent */}
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute top-1/4 left-10 w-80 h-80 bg-violet-600/10 rounded-full blur-[120px] pointer-events-none" />
@@ -84,7 +84,7 @@ export const Contact = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-16">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono text-blue-400 mb-3">
             <MessageSquare className="w-3.5 h-3.5" />
             <span>Get In Touch</span>
@@ -111,15 +111,15 @@ export const Contact = () => {
 
               {/* Email Block */}
               <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800/80 flex items-start justify-between gap-3 group">
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[11px] font-mono text-slate-400 uppercase">Direct Email</span>
                     <a
                       href={`mailto:${personalInfo.contact.email}`}
-                      className="block text-sm font-semibold text-white hover:text-blue-400 transition-colors break-all"
+                      className="block text-xs sm:text-sm font-semibold text-white hover:text-blue-400 transition-colors break-all"
                     >
                       {personalInfo.contact.email}
                     </a>

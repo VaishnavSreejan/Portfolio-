@@ -1,14 +1,14 @@
 import React from 'react';
 import { 
   ArrowDown, FileText, Send, Github, Linkedin, Mail, MapPin, 
-  Terminal, Code2, Sparkles, CheckCircle2, User, Cpu, Search, Database, Layers
+  Search
 } from 'lucide-react';
 import { personalInfo } from '../data/personalInfo';
 import { HeroTerminal } from './HeroTerminal';
 
 export const Hero = ({ onOpenResume, onOpenCommandPalette }) => {
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center pt-28 pb-16 sm:py-32 overflow-hidden">
+    <section id="home" className="relative lg:min-h-[calc(100vh-1rem)] flex items-center justify-center pt-24 pb-12 sm:pt-28 sm:pb-16 lg:py-24 overflow-hidden">
       {/* Local Ambient Glow Highlights */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-blue-600/20 via-indigo-600/15 to-violet-600/20 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute top-1/3 left-6 w-80 h-80 bg-cyan-500/12 rounded-full blur-[120px] pointer-events-none" />
@@ -142,60 +142,39 @@ export const Hero = ({ onOpenResume, onOpenCommandPalette }) => {
 
           {/* Right Column: Profile Frame & Live Interactive Terminal */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center space-y-6 relative">
-            
-            {/* Floating Cyber Badges (Desktop) */}
-            <div className="absolute -top-6 -left-6 z-20 hidden xl:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-blue-500/40 backdrop-blur-md shadow-xl shadow-blue-950/40 animate-float-slow">
-              <div className="w-7 h-7 rounded-lg bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400">
-                <Code2 className="w-4 h-4" />
-              </div>
-              <div className="flex flex-col text-left">
-                <span className="text-[11px] font-bold text-white font-display">Python &amp; SQL</span>
-                <span className="text-[9px] font-mono text-blue-400">Core Stack</span>
-              </div>
-            </div>
-
-            <div className="absolute -bottom-4 -right-4 z-20 hidden xl:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-violet-500/40 backdrop-blur-md shadow-xl shadow-violet-950/40 animate-float-reverse">
-              <div className="w-7 h-7 rounded-lg bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-400">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <div className="flex flex-col text-left">
-                <span className="text-[11px] font-bold text-white font-display">YIP 9.0 Innovator</span>
-                <span className="text-[9px] font-mono text-violet-400">K-DISC Recognised</span>
-              </div>
-            </div>
 
             {/* Profile Photo Card */}
             <div className="w-full max-w-md p-1 rounded-3xl bg-gradient-to-b from-blue-500/50 via-indigo-500/30 to-violet-500/50 shadow-2xl shadow-blue-900/30 relative">
-              <div className="bg-[#0B0F19]/95 rounded-[22px] p-5 border border-slate-800/90 backdrop-blur-xl">
+              <div className="bg-[#0B0F19]/95 rounded-[22px] p-4 sm:p-5 border border-slate-800/90 backdrop-blur-xl">
                 
                 {/* Official Profile Photo Slot */}
-                <div className="relative group w-full aspect-[4/3] rounded-2xl bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 border border-slate-700/60 flex flex-col items-center justify-center overflow-hidden mb-4 shadow-inner">
+                <div className="relative group w-full min-h-[245px] sm:min-h-[260px] pt-5 pb-12 px-4 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 border border-slate-700/60 flex flex-col items-center justify-center overflow-hidden mb-4 shadow-inner">
                   {/* Background grid */}
                   <div className="absolute inset-0 bg-dots opacity-30" />
                   
-                  <div className="relative z-10 flex flex-col items-center py-2">
-                    <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-tr from-blue-500 via-indigo-500 to-violet-500 shadow-2xl shadow-blue-500/40 overflow-hidden mb-2 relative group-hover:scale-105 transition-transform duration-300 ring-4 ring-blue-500/20">
+                  <div className="relative z-10 flex flex-col items-center py-1">
+                    <div className="w-28 h-28 sm:w-32 sm:h-32 xl:w-36 xl:h-36 rounded-full p-1 bg-gradient-to-tr from-blue-500 via-indigo-500 to-violet-500 shadow-2xl shadow-blue-500/40 overflow-hidden mb-2 relative group-hover:scale-105 transition-transform duration-300 ring-4 ring-blue-500/20">
                       <img
                         src={personalInfo.profileImage}
                         alt="Vaishnav Sreejan"
                         className="w-full h-full object-cover rounded-full bg-slate-800"
                       />
                     </div>
-                    <span className="text-base font-bold font-display text-white tracking-wide">
+                    <span className="text-sm sm:text-base font-bold font-display text-white tracking-wide text-center">
                       VAISHNAV SREEJAN
                     </span>
-                    <span className="text-xs font-mono text-blue-400 mt-0.5">
+                    <span className="text-[11px] sm:text-xs font-mono text-blue-400 mt-0.5 text-center">
                       Aspiring Software Engineer
                     </span>
                   </div>
 
                   {/* Status chip */}
-                  <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-950/90 backdrop-blur-md border border-slate-700/80 text-[11px] font-mono text-slate-300 shadow-md">
-                    <span className="flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_#34d399]" />
-                      <span>St. Thomas College of Engg. &amp; Tech.</span>
+                  <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-950/90 backdrop-blur-md border border-slate-700/80 text-[10px] sm:text-[11px] font-mono text-slate-300 shadow-md">
+                    <span className="flex items-center gap-1.5 min-w-0">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_#34d399] shrink-0" />
+                      <span className="truncate">St. Thomas College of Engg. &amp; Tech.</span>
                     </span>
-                    <span className="text-blue-400 text-[10px] font-bold">Kannur</span>
+                    <span className="text-blue-400 text-[10px] font-bold shrink-0">Kannur</span>
                   </div>
                 </div>
 

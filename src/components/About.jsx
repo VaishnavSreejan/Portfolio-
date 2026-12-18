@@ -4,14 +4,14 @@ import { personalInfo } from '../data/personalInfo';
 
 export const About = () => {
   return (
-    <section id="about" className="py-24 relative overflow-hidden">
+    <section id="about" className="py-14 sm:py-20 lg:py-24 relative overflow-hidden">
       {/* Background radial highlight */}
       <div className="absolute top-1/2 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-16">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono text-blue-400 mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Profile &amp; Background</span>
@@ -176,11 +176,11 @@ export const About = () => {
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800/80">
                   <span className="text-xs text-slate-300">Industry &amp; Training Internships</span>
-                  <span className="text-xs font-mono font-bold text-indigo-400">2 Completed</span>
+                  <span className="text-xs font-mono font-bold text-indigo-400">3 Completed</span>
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800/80">
                   <span className="text-xs text-slate-300">Verified Technical Certifications</span>
-                  <span className="text-xs font-mono font-bold text-violet-400">6 Credentials</span>
+                  <span className="text-xs font-mono font-bold text-violet-400">13 Credentials</span>
                 </div>
                 <div className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800/80">
                   <span className="text-xs text-slate-300">Professional Memberships</span>

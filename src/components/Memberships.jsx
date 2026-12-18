@@ -4,7 +4,7 @@ import { memberships } from '../data/memberships';
 
 export const Memberships = () => {
   return (
-    <section id="memberships" className="py-24 relative overflow-hidden">
+    <section id="memberships" className="py-14 sm:py-20 lg:py-24 relative overflow-hidden">
       {/* Background radial accent */}
       <div className="absolute top-1/2 right-10 w-96 h-96 bg-indigo-500/10 rounded-full blur-[130px] pointer-events-none" />
       <div className="absolute bottom-10 left-10 w-80 h-80 bg-blue-500/10 rounded-full blur-[120px] pointer-events-none" />
@@ -12,7 +12,7 @@ export const Memberships = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-16">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono text-blue-400 mb-3">
             <Users className="w-3.5 h-3.5" />
             <span>Community &amp; Affiliations</span>
@@ -121,6 +121,18 @@ export const Memberships = () => {
                       </div>
                     ))}
                   </div>
+
+                  {item.image && (
+                    <div className="pt-2">
+                      <a
+                        href="#certifications"
+                        className="inline-flex items-center gap-2 text-xs font-mono text-blue-400 hover:text-blue-300 transition-colors"
+                      >
+                        <Award className="w-3.5 h-3.5" />
+                        <span>View Membership Certificate in Certifications Gallery &rarr;</span>
+                      </a>
+                    </div>
+                  )}
 
                 </div>
 

@@ -50,7 +50,7 @@ export const projects = [
       }
     ],
     status: "Completed & Verified",
-    repoUrl: null, // Only show if user provides a public repo link; otherwise will show clean status badge
+    repoUrl: "https://github.com/sql-migrator-team/SQL-MIGRATOR",
     demoUrl: null,
     imageType: "sql-migrator-diagram"
   },
@@ -102,9 +102,9 @@ export const projects = [
         detail: "FastAPI endpoints serve sub-second queries with cached responses and TMDb live metadata hydration."
       }
     ],
-    status: "Completed & Documented",
+    status: "Completed & Deployed",
     repoUrl: null,
-    demoUrl: null,
+    demoUrl: "https://kino-movie-recommendation.onrender.com/",
     imageType: "kino-diagram"
   },
   {
@@ -116,30 +116,55 @@ export const projects = [
     prominence: "secondary", // academic architectural study
     association: "St. Thomas College of Engineering & Technology",
     associationType: "Academic Systems Project",
-    summary: "Analyzed pipeline hazards and their impact on processor performance using Ripes. Implemented a five-stage instruction pipeline (IF, ID, EX, MEM, WB) without forwarding to observe instruction flow and hazard behavior. Studied data, structural, and control hazards and explored mitigation techniques such as stalling, forwarding, and pipeline flushing.",
-    description: "An in-depth investigation into microprocessor instruction pipelining using the Ripes visual simulation tool. By executing custom RISC-V assembly routines across a 5-stage pipeline without data forwarding, instruction flow bottlenecks, register stalls, and branch penalties were quantitatively evaluated. The project explored hardware mitigation strategies including pipeline interlocks, register forwarding paths, and speculative branch flushing.",
+    summary: "Analyzed pipeline hazards, 5-stage RV32IM execution (IF, ID, EX, MEM, WB without forwarding), and L1 Data Cache behavior in the Ripes simulator using a custom RISC-V assembly array-sum program demonstrating RAW dependencies and load-use hazards.",
+    description: "An in-depth investigation into microprocessor instruction pipelining and cache memory performance using the Ripes visual simulation tool (RV32IM 5-stage processor without forwarding). Executing a RISC-V assembly array-summation program exposed Read-After-Write (RAW) dependency chains and load-use hazards (109 cycles, 43 retired instructions, CPI: 2.53, IPC: 0.394), alongside L1 Data Cache analysis using LRU replacement, write-back, and write-allocate policies (0.7143 hit rate).",
     keyFeatures: [
-      "Detailed cycle-by-cycle simulation of a 5-stage RISC-V instruction pipeline",
-      "Execution flow observation across IF, ID, EX, MEM, and WB stages",
-      "Quantitative study of Read-After-Write (RAW) data hazards",
-      "Structural resource conflict evaluation in shared memory and registers",
-      "Control hazard analysis during branch and jump condition evaluations",
-      "Implementation of pipeline stalling (bubbles) to preserve data integrity",
-      "Analysis of data forwarding hardware bypasses and pipeline flushing mechanisms"
+      "5-stage RISC-V (RV32IM) pipeline simulation across IF, ID, EX, MEM, and WB without forwarding",
+      "RISC-V assembly array-sum program highlighting RAW dependency chains & load-use hazards",
+      "L1 Data Cache configuration & analysis (LRU replacement, Write-back, Write allocate)",
+      "Cache efficiency metrics evaluation (Hit rate: 0.7143, Hits: 5, Misses: 2, 4928-bit size)",
+      "Execution performance profiling (Cycles: 109, Retired Instrs: 43, CPI: 2.53, IPC: 0.394)",
+      "Control hazard & branch penalty analysis with stalling, forwarding, and pipeline flushing"
     ],
     technologies: [
       "Ripes Simulator",
-      "Assembly Language (RISC-V)",
-      "Computer Organization & Architecture"
+      "RISC-V Assembly (RV32IM)",
+      "L1 Cache Analysis",
+      "Computer Architecture"
     ],
     keyConcepts: [
       "Five-stage instruction pipeline (IF, ID, EX, MEM, WB)",
-      "Instruction execution flow & clock cycle analysis",
-      "Data hazards (Read-After-Write dependencies)",
-      "Structural hazards (Hardware resource contention)",
-      "Control hazards (Branch prediction & penalties)",
-      "Stalling and forwarding mitigation",
+      "Data hazards (RAW dependency chains & load-use stalls)",
+      "L1 Data Cache (LRU, Write-back, Write allocate policies)",
+      "Performance metrics (Cycles, Retired Instructions, CPI & IPC)",
+      "Structural & control hazard mitigation (stalling & forwarding)",
       "Pipeline flushing on branch mispredictions"
+    ],
+    screenshots: [
+      {
+        id: "l1-cache",
+        tabLabel: "01. L1 Data Cache",
+        title: "L1 Data Cache Analysis in RISC-V Simulation",
+        description: "This screenshot shows the L1 Data Cache configuration and performance analysis in Ripes. The cache uses settings like LRU replacement, write-back policy, and write allocation to analyze memory access behavior. Statistics such as hit rate (.7143), hits (5), and misses (2) help evaluate cache efficiency in a RISC-V based processor.",
+        metrics: ["Hit Rate: .7143", "Hits: 5 / Misses: 2", "Policy: LRU / Write-back"],
+        image: "/projects/ripes-l1-data-cache.jpg"
+      },
+      {
+        id: "assembly-hazards",
+        tabLabel: "02. Hazards & Assembly",
+        title: "Understanding Pipeline Hazards using RISC-V in Ripes Simulator",
+        description: "Exploring pipeline hazards in a 5-stage processor using the Ripes simulator. This program demonstrates data hazards (RAW dependency and load-use hazard) while calculating the sum of array values using RISC-V assembly, visualizing how hazards affect instruction execution in pipelined processors.",
+        metrics: ["ISA: RV32IM", "RAW & Load-Use Hazards", "GPR Result: 0x4b (75)"],
+        image: "/projects/ripes-assembly-hazards.jpg"
+      },
+      {
+        id: "pipeline-execution",
+        tabLabel: "03. 5-Stage Execution",
+        title: "5-Stage RISC-V Pipeline Execution Visualization",
+        description: "This screenshot shows the execution of the program on a 5-stage pipelined processor using Ripes across Fetch, Decode, Execute, Memory, and Write Back stages. Register values, instruction memory, and execution statistics (Cycles: 109, Instrs. retired: 43, CPI: 2.53, IPC: 0.394) demonstrate how pipeline behavior and hazards affect processor performance.",
+        metrics: ["Cycles: 109", "CPI: 2.53", "IPC: 0.394"],
+        image: "/projects/ripes-pipeline-execution.jpg"
+      }
     ],
     status: "Academic Research & Analysis",
     repoUrl: null,

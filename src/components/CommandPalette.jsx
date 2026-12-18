@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Search, X, FileText, ArrowRight, Code2, FolderGit2, Briefcase, 
-  Award, Mail, Github, Linkedin, ExternalLink, Terminal, Sparkles, Users 
+  Award, Mail, Github, Linkedin, Sparkles, Users 
 } from 'lucide-react';
 import { personalInfo } from '../data/personalInfo';
 import { projects } from '../data/projects';
-import { skillCategories } from '../data/skills';
+import { experiences } from '../data/experience';
 import { certifications } from '../data/certifications';
 import { memberships } from '../data/memberships';
 
@@ -83,7 +83,7 @@ export const CommandPalette = ({ isOpen, onClose, onOpenResume }) => {
       category: 'Navigation',
       id: 'nav-skills',
       title: 'Skills & Technical Stack',
-      subtitle: 'Python, SQL, PySpark, FastAPI, PostgreSQL',
+      subtitle: 'Python, SQL / T-SQL, PySpark, FastAPI, PostgreSQL, Scikit-learn, Streamlit',
       icon: <Code2 className="w-4 h-4 text-emerald-400" />,
       action: () => { onClose(false); window.location.href = '#skills'; }
     },
@@ -91,7 +91,7 @@ export const CommandPalette = ({ isOpen, onClose, onOpenResume }) => {
       category: 'Navigation',
       id: 'nav-experience',
       title: 'Experience & Internships',
-      subtitle: 'Dinesh IT Systems & Neovent Innovations',
+      subtitle: 'CodeAlpha, Dinesh IT Systems & Neovent Innovations',
       icon: <Briefcase className="w-4 h-4 text-cyan-400" />,
       action: () => { onClose(false); window.location.href = '#experience'; }
     },
@@ -99,7 +99,7 @@ export const CommandPalette = ({ isOpen, onClose, onOpenResume }) => {
       category: 'Navigation',
       id: 'nav-certs',
       title: 'Certifications Gallery',
-      subtitle: 'YIP 9.0, IBM, DASHNOVA, CodeAlpha & Internship Credentials',
+      subtitle: 'IIT Bombay, NASA Space Apps, Microsoft Learn, CodeAlpha & YIP 9.0',
       icon: <Award className="w-4 h-4 text-amber-400" />,
       action: () => { onClose(false); window.location.href = '#certifications'; }
     },
@@ -120,6 +120,16 @@ export const CommandPalette = ({ isOpen, onClose, onOpenResume }) => {
       subtitle: `${p.category} • ${p.association}`,
       icon: <FolderGit2 className="w-4 h-4 text-blue-400" />,
       action: () => { onClose(false); window.location.href = '#projects'; }
+    })),
+
+    // Internships & Experience
+    ...experiences.map((exp) => ({
+      category: 'Experience',
+      id: `exp-${exp.id}`,
+      title: `${exp.role} – ${exp.organization}`,
+      subtitle: `${exp.duration} • ${exp.skills.slice(0, 4).join(', ')}`,
+      icon: <Briefcase className="w-4 h-4 text-cyan-400" />,
+      action: () => { onClose(false); window.location.href = '#experience'; }
     })),
 
     // Certifications
@@ -151,8 +161,25 @@ export const CommandPalette = ({ isOpen, onClose, onOpenResume }) => {
         item.category.toLowerCase().includes(query.toLowerCase())
       );
 
+  const handleInputKeyDown = (e) => {
+    if (filteredItems.length === 0) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSelectedIndex((prev) => (prev + 1) % filteredItems.length);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSelectedIndex((prev) => (prev - 1 + filteredItems.length) % filteredItems.length);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      filteredItems[selectedIndex]?.action();
+    }
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-28 px-3 sm:px-4 bg-black/80 backdrop-blur-md animate-fadeIn">
+    <div 
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-28 px-3 sm:px-4 bg-black/80 backdrop-blur-md animate-fadeIn"
+      onClick={() => onClose(false)}
+    >
       <div 
         className="w-full max-w-2xl bg-[#090D18] border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden text-slate-200"
         onClick={(e) => e.stopPropagation()}
@@ -165,7 +192,8 @@ export const CommandPalette = ({ isOpen, onClose, onOpenResume }) => {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search YIP 9.0, VBLAZE, SQL Migrator, skills..."
+            onKeyDown={handleInputKeyDown}
+            placeholder="Search IIT Bombay, NASA, AptiSprint, CodeAlpha, skills..."
             className="w-full bg-transparent border-none text-white placeholder-slate-500 focus:outline-none text-base sm:text-sm font-sans"
           />
           <div className="flex items-center gap-1.5 shrink-0 ml-2">
@@ -210,7 +238,7 @@ export const CommandPalette = ({ isOpen, onClose, onOpenResume }) => {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0 ml-3">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
+                  <span className="hidden sm:inline-block text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-500 border border-slate-800">
                     {item.category}
                   </span>
                   <ArrowRight className="w-3.5 h-3.5 text-slate-500" />

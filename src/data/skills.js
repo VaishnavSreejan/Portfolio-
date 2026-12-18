@@ -8,7 +8,7 @@ export const skillCategories = [
     borderAccent: "group-hover:border-blue-500/50",
     skills: [
       { name: "Python", tag: "Primary Language", note: "Object-oriented, scripting & backend development" },
-      { name: "SQL", tag: "Data Querying", note: "Complex queries, joins, indexing & relational schemas" }
+      { name: "SQL", tag: "Data Querying", note: "Complex queries, joins, indexing, T-SQL & relational schemas" }
     ]
   },
   {
@@ -37,9 +37,11 @@ export const skillCategories = [
       { name: "Pandas", tag: "Data Wrangling", note: "Dataframe manipulation & tabular extraction" },
       { name: "NumPy", tag: "Computation", note: "Vectorized arrays & numerical operations" },
       { name: "Scikit-learn", tag: "Machine Learning", note: "Predictive modeling, classification, regression" },
+      { name: "Streamlit", tag: "ML Web Apps", note: "Interactive data science & predictive model apps" },
+      { name: "Microsoft Excel", tag: "Data Analytics", note: "Data analysis, cleaning & visual reporting (MS Learn)" },
       { name: "Data Analysis", tag: "Exploration", note: "Statistical evaluation & pattern identification" },
       { name: "Data Preprocessing", tag: "ETL / Cleaning", note: "Missing value imputation, encoding & normalization" },
-      { name: "Data Visualization", tag: "Insights", note: "Exploratory plotting and statistical charts" },
+      { name: "Data Visualization", tag: "Insights", note: "Exploratory plotting, Microsoft Excel & statistical charts" },
       { name: "Power BI", tag: "BI Dashboards", note: "Interactive visual reports & dashboard creation" }
     ]
   },

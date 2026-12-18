@@ -22,7 +22,7 @@ export const Projects = () => {
   const secondaryProjects = projects.filter((p) => p.prominence === 'secondary' && matchesTag(p));
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden">
+    <section id="projects" className="py-14 sm:py-20 lg:py-24 relative overflow-hidden">
       {/* Background radial glow */}
       <div className="absolute top-1/4 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 left-10 w-96 h-96 bg-violet-500/10 rounded-full blur-[120px] pointer-events-none" />
@@ -30,7 +30,7 @@ export const Projects = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono text-blue-400 mb-3">
             <FolderGit2 className="w-3.5 h-3.5" />
             <span>Featured Systems</span>
@@ -203,9 +203,9 @@ export const Projects = () => {
         {/* SECONDARY PROJECT: Pipeline Hazards Using Ripes (Academic Architecture Focus) */}
         {secondaryProjects.length > 0 && (
           <div className="mt-12">
-            <div className="flex items-center gap-2 mb-6">
+            <div className="flex items-center gap-2 sm:gap-3 mb-6">
               <span className="h-px flex-1 bg-slate-800" />
-              <span className="text-xs font-mono uppercase tracking-widest text-slate-400">
+              <span className="text-[10px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest text-slate-400 text-center">
                 Microprocessor Systems &amp; Low-Level Pipeline Study
               </span>
               <span className="h-px flex-1 bg-slate-800" />
@@ -259,6 +259,51 @@ export const Projects = () => {
                     <RipesIllustration />
                   </div>
                 </div>
+
+                {/* Simulation Screenshots Preview Strip */}
+                {project.screenshots && project.screenshots.length > 0 && (
+                  <div className="mt-6 pt-6 border-t border-slate-800/80">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <span className="text-xs font-mono uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+                        <Cpu className="w-3.5 h-3.5" />
+                        <span>Ripes Simulation Captures &amp; Cache Analysis</span>
+                      </span>
+                      <span className="text-[11px] font-mono text-slate-400">
+                        Click any screenshot to inspect full details
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      {project.screenshots.map((shot) => (
+                        <button
+                          key={shot.id}
+                          type="button"
+                          onClick={() => setActiveProject(project)}
+                          className="group/shot text-left rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 overflow-hidden transition-all duration-200 flex flex-col"
+                        >
+                          <div className="relative h-36 sm:h-32 w-full overflow-hidden bg-slate-950">
+                            <img
+                              src={shot.image}
+                              alt={shot.title}
+                              className="w-full h-full object-cover object-top group-hover/shot:scale-105 transition-transform duration-300"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent" />
+                            <span className="absolute bottom-2 left-2.5 text-[10px] font-mono px-2 py-0.5 rounded bg-slate-950/85 text-cyan-300 border border-cyan-500/30">
+                              {shot.tabLabel}
+                            </span>
+                          </div>
+                          <div className="p-3">
+                            <h4 className="text-xs font-semibold text-white group-hover/shot:text-cyan-300 transition-colors line-clamp-1 mb-1">
+                              {shot.title}
+                            </h4>
+                            <p className="text-[11px] text-slate-400 line-clamp-2 font-light leading-snug">
+                              {shot.description}
+                            </p>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             ))}
           </div>
