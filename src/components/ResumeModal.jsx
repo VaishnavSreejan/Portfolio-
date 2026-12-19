@@ -96,12 +96,12 @@ export const ResumeModal = ({ isOpen, onClose }) => {
                   <span>
                     Portfolio:{' '}
                     <a
-                      href="https://vaishnavsreejan-portfolio.vercel.app/"
+                      href="https://vaishnav-sreejan-portfolio.vercel.app"
                       target="_blank"
                       rel="noreferrer"
                       className="text-[#1d4ed8] underline hover:text-blue-800"
                     >
-                      vaishnavsreejan-portfolio.vercel.app
+                      vaishnav-sreejan-portfolio.vercel.app
                     </a>
                   </span>
                   <span className="text-slate-400">|</span>

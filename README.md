@@ -1,8 +1,8 @@
 # Vaishnav Sreejan - Professional Portfolio Website
 
-> 🌐 **Live Website:** [Vaishnav Sreejan | Aspiring Software Engineer | B.Tech CSE (Data Science)](https://vaishnavsreejan-portfolio.vercel.app/)
+> 🌐 **Live Website:** [Vaishnav Sreejan | Aspiring Software Engineer | B.Tech CSE (Data Science)](https://vaishnav-sreejan-portfolio.vercel.app)
 
-[![Live Site](https://img.shields.io/badge/Live_Site-Vercel-black?style=for-the-badge&logo=vercel&logoColor=white)](https://vaishnavsreejan-portfolio.vercel.app/)
+[![Live Site](https://img.shields.io/badge/Live_Site-Vercel-black?style=for-the-badge&logo=vercel&logoColor=white)](https://vaishnav-sreejan-portfolio.vercel.app)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
@@ -116,7 +116,7 @@ Portfolio/
 
 ## 🌐 Deployment (Vercel)
 
-- **Live URL:** [https://vaishnavsreejan-portfolio.vercel.app/](https://vaishnavsreejan-portfolio.vercel.app/)
+- **Live URL:** [https://vaishnav-sreejan-portfolio.vercel.app](https://vaishnav-sreejan-portfolio.vercel.app)
 - **GitHub Repository:** [https://github.com/VaishnavSreejan/Portfolio-](https://github.com/VaishnavSreejan/Portfolio-)
 - **Hosted on:** [Vercel](https://vercel.com) (`Vite` preset, Build Command: `npm run build`, Output Directory: `dist`)
 
